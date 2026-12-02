@@ -1,0 +1,27 @@
+# 私有来源与创作者资料
+private/
+raw/
+raw-research/
+creator-profile.local.md
+*视频原文案与总结*
+*完整口播*
+*私人创作者档案*
+
+# 凭证与本地配置
+.env
+.env.*
+*.pem
+*.key
+*.local.json
+credentials.json
+secrets.*
+
+# 本地打包与临时文件
+*.zip
+/dist/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.log
+*.tmp
