@@ -6,14 +6,16 @@
 
 ## 下载与安装
 
-| 你使用的工具 | 下载 v1.2.0 | 安装步骤 |
+| 你使用的工具 | 下载 v1.2.1 | 安装步骤 |
 | --- | --- | --- |
-| Codex 或其他兼容 Agent Skills 的工具 | [通用版 ZIP](https://github.com/yier-lau/yier-topic-selection/releases/download/v1.2.0/topic-selection-v1.2.0.zip) | [Codex 安装指南](docs/codex-guide.md) |
-| WorkBuddy | [WorkBuddy 版 ZIP](https://github.com/yier-lau/yier-topic-selection/releases/download/v1.2.0/topic-selection-v1.2.0-workbuddy.zip) | [WorkBuddy 安装指南](docs/workbuddy-guide.md) |
+| Codex 或其他兼容 Agent Skills 的工具 | [通用版 ZIP](https://github.com/yier-lau/yier-topic-selection/releases/download/v1.2.1/topic-selection-v1.2.1.zip) | [Codex 安装指南](docs/codex-guide.md) |
+| WorkBuddy | [WorkBuddy 版 ZIP](https://github.com/yier-lau/yier-topic-selection/releases/download/v1.2.1/topic-selection-v1.2.1-workbuddy.zip) | [WorkBuddy 安装指南](docs/workbuddy-guide.md) |
 
 装好后就可以从一句话开始。把示例里的素材换成你自己的。
 
-> 使用 topic-selection。我记了三条观众常问的问题，帮我选一个最适合这周拍的方向，说说为什么。
+> 小二，我记了三条观众常问的问题，帮我选一个最适合这周拍的方向，说说为什么。
+
+显式点名 `topic-selection` 也可以直接调用。只说「帮我想几个选题」时，Skill 会先问是否用小二，本次任务确认一次即可。
 
 ## 它怎么帮你选
 

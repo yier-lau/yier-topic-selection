@@ -11,5 +11,5 @@
    python scripts/package-release.py v1.2.0 dist
    ```
 
-4. 打包脚本从指定标签读取整个 Skill 和许可证。WorkBuddy 附件仅在通用版基础上添加两个适配字段。解压两个附件核对后，把 `dist` 中这两个 ZIP 上传到同一标签的 GitHub Release。
+4. 打包脚本从指定标签读取整个 Skill 和许可证，为 WorkBuddy 附件加入上架元数据和桌面适配字段，取标签的数字部分作为 Skill 版本。解压两个附件核对后，把 `dist` 中这两个 ZIP 上传到同一标签的 GitHub Release。
 5. 在未登录状态下打开仓库和 Release，核对 README 中的下载链接，下载附件并再次解压检查。

@@ -2,6 +2,7 @@
 
 import argparse
 from io import BytesIO
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +11,6 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 SKILL_NAME = "topic-selection"
 SKILL_PATH = f"skills/{SKILL_NAME}/"
-WORKBUDDY_FIELDS = b"agent_created: true\nuser-invocable: true\n"
 
 
 def read_source(root, version, preview):
@@ -36,13 +36,28 @@ def read_source(root, version, preview):
     return entries
 
 
-def workbuddy_manifest(manifest):
+def workbuddy_manifest(manifest, version):
     if not manifest.startswith(b"---\n") or b"\n---\n" not in manifest[4:]:
         raise ValueError("SKILL.md must have LF-terminated YAML front matter")
     metadata, body = manifest[4:].split(b"\n---\n", 1)
-    if re.search(rb"(?m)^(agent_created|user-invocable):", metadata):
-        raise ValueError("The common manifest already contains WorkBuddy fields")
-    return b"---\n" + metadata + b"\n" + WORKBUDDY_FIELDS + b"---\n" + body
+    fields = {
+        "version": version.removeprefix("v"),
+        "display_name": "一贰 · 选题 Skill",
+        "display_name_en": "Yier Topic Selection",
+        "description_zh": "帮助自媒体创作者从经历、笔记和观众反馈中挖掘视频选题，分析哪些方向值得拍，以及现有素材能否支撑。",
+        "description_en": "Find video topics in your experiences, notes, and audience feedback. Compare directions and check whether your material can support each idea.",
+        "author": "一贰",
+        "agent_created": True,
+        "user-invocable": True,
+    }
+    existing = set(re.findall(r"(?m)^([\w-]+):", metadata.decode("utf-8")))
+    if overlap := existing.intersection(fields):
+        raise ValueError(f"Duplicate WorkBuddy metadata: {', '.join(sorted(overlap))}")
+    extra = "".join(
+        f"{key}: {json.dumps(value, ensure_ascii=False)}\n"
+        for key, value in fields.items()
+    ).encode("utf-8")
+    return b"---\n" + metadata + b"\n" + extra + b"---\n" + body
 
 
 def write_zip(path, entries):
@@ -65,7 +80,7 @@ def main():
 
     root = Path(__file__).resolve().parents[1]
     common = read_source(root, args.version, args.preview)
-    workbuddy = {**common, "SKILL.md": workbuddy_manifest(common["SKILL.md"])}
+    workbuddy = {**common, "SKILL.md": workbuddy_manifest(common["SKILL.md"], args.version)}
     args.output.mkdir(parents=True, exist_ok=True)
     write_zip(args.output / f"{SKILL_NAME}-{args.version}.zip", common)
     write_zip(args.output / f"{SKILL_NAME}-{args.version}-workbuddy.zip", workbuddy)
